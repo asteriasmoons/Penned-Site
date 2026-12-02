@@ -5,7 +5,7 @@ import PennedWorkspace from "../components/showcases/PennedWorkspace.astro";
 import PennedDocumentPreview from "../components/showcases/PennedDocumentPreview.astro";
 import PennedGallery from "../components/showcases/PennedGallery.astro";
 import {creativeSpace} from "../content/showcases/creative-space";
-import {journal,littleThings,personalSpace} from "../content/showcases/demonstrations";
+import {journal,littleThings,personalSpace,lavender,rose,ocean,planner} from "../content/showcases/demonstrations";
 
 const icon = "/icons/sparkle.svg";
 
@@ -156,7 +156,7 @@ const templates = [
       <div class="hero-showcase" data-reveal="up">
         <div class="showcase-glow" aria-hidden="true"></div>
 
-        <PennedWorkspace sidebar><PennedDocument {...creativeSpace}/></PennedWorkspace>
+        <PennedWorkspace sidebar><PennedDocument {...creativeSpace} appearance={lavender}/></PennedWorkspace>
 
         <div class="showcase-caption">
           <img src={icon} alt="" aria-hidden="true" />
@@ -283,7 +283,7 @@ const templates = [
       </div>
 
       <div class="writing-visual" data-reveal="up">
-        <PennedWorkspace><PennedDocument {...journal} appearance={{scheme:"light",font:"serif"}}/></PennedWorkspace>
+        <PennedWorkspace><PennedDocument {...journal} appearance={rose}/></PennedWorkspace>
       </div>
     </div>
   </section>
@@ -347,8 +347,8 @@ const templates = [
       </div>
 
       <div class="customization-visual" data-reveal="up">
-        <div class="authentic-style-back"><PennedDocumentPreview {...littleThings} appearance={{scheme:"light",font:"serif"}}/></div>
-        <div class="authentic-style-front"><PennedDocumentPreview {...personalSpace} appearance={{theme:"lunarClouds"}} cover/></div>
+        <div class="authentic-style-back"><PennedDocumentPreview {...littleThings} appearance={rose}/></div>
+        <div class="authentic-style-front"><PennedDocumentPreview {...personalSpace} appearance={lavender}/></div>
         <div class="customization-badge">
           <img src={icon} alt="" aria-hidden="true" />
           Beautifully yours
@@ -395,7 +395,7 @@ const templates = [
               data-reveal="up"
             >
               <div class="template-preview">
-                <PennedDocumentPreview title={template.title} content={template.lines.map(text=>({type:"paragraph",content:[{type:"text",text}]}))} appearance={{scheme:"light"}}/>
+                <PennedDocumentPreview {...(template.category==="JOURNALING"?journal:template.category==="PLANNING"?planner:personalSpace)} appearance={template.category==="JOURNALING"?rose:template.category==="PLANNING"?ocean:lavender}/>
               </div>
 
               <div class="template-details">

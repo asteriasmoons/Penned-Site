@@ -11,3 +11,12 @@
 /* A gallery preview represents a full page, not a short content card. */
 .showcase-preview-page .showcase-document-frame{min-height:500px;padding:8px;display:flex;flex-direction:column}
 .showcase-preview-page .showcase-paper{width:100%;flex:1;min-height:484px;border-radius:15px;padding:20px}
+.showcase-document-frame .showcase-paper{padding:clamp(18px,4vw,32px);border-radius:12px}
+.showcase-document-frame .showcase-document-heading{border:0;margin-bottom:16px}
+.showcase-document-frame .tiptap-editor{line-height:1.52}
+.showcase-document-frame .tiptap-editor ul:not([data-type="taskList"])>li::marker{content:"★  ";color:#C695E9;font-size:12px}
+.showcase-document-frame .tiptap-editor [data-type="taskItem"]>label>span{border:0!important;border-radius:0!important;background:currentColor!important;color:#C695E9;mask:url("/viewer-assets/showcase-checklist/star.svg") center/contain no-repeat;width:19px;height:19px}
+.showcase-document-frame .tiptap-editor [data-type="taskItem"]>label:has(input:checked)>span{mask-image:url("/viewer-assets/showcase-checklist/star-solid.svg");color:#B785E3}
+.showcase-document-frame .tiptap-editor [data-type="taskItem"]>label>span::after{display:none!important}
+.showcase-document-frame .tiptap-editor .penned-grid-card{margin-block:5px}
+.showcase-preview-page .showcase-paper{padding:20px}
