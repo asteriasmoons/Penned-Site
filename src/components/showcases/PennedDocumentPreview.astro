@@ -1,0 +1,12 @@
+---
+import PennedDocument from "./PennedDocument.astro";
+import type { ShowcaseAppearance } from "../../lib/showcases/appearance";
+interface Props { title:string; content:Record<string,unknown>[]; appearance?:ShowcaseAppearance; cover?:boolean }
+---
+<div class="showcase-preview" aria-label={Astro.props.title}>
+  <div class="showcase-preview-page"><PennedDocument {...Astro.props}/></div>
+</div>
+<style>
+.showcase-preview{position:relative;aspect-ratio:.72;overflow:hidden;border-radius:14px;container-type:inline-size;background:#242424;min-width:0}
+.showcase-preview-page{position:absolute;inset:0 auto auto 0;width:360px;min-height:500px;transform-origin:top left;transform:scale(calc(100cqw / 360px));pointer-events:none}
+</style>

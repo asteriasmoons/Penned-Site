@@ -1,0 +1,8 @@
+/* Source: Vellix/Resources/VellixDesignSystem.swift */
+.penned-showcase {
+  --showcase-space-xs:6px;--showcase-space-sm:10px;--showcase-space-md:14px;
+  --showcase-space-lg:20px;--showcase-space-xl:28px;--showcase-space-xxl:40px;
+  --showcase-radius:8px;--showcase-workspace:#000;--showcase-sidebar:#0e0f0f;
+  --showcase-toolbar:#1e1e1e;--showcase-control-ink:#fff;--showcase-selection:#ffffff14;
+  --showcase-accent:#8cdbff;--showcase-formatting-accent:#f0abff;
+}

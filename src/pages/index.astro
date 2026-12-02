@@ -1,5 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PennedDocument from "../components/showcases/PennedDocument.astro";
+import PennedWorkspace from "../components/showcases/PennedWorkspace.astro";
+import PennedDocumentPreview from "../components/showcases/PennedDocumentPreview.astro";
+import PennedGallery from "../components/showcases/PennedGallery.astro";
+import {creativeSpace} from "../content/showcases/creative-space";
+import {journal,littleThings,personalSpace} from "../content/showcases/demonstrations";
 
 const icon = "/icons/sparkle.svg";
 
@@ -150,166 +156,7 @@ const templates = [
       <div class="hero-showcase" data-reveal="up">
         <div class="showcase-glow" aria-hidden="true"></div>
 
-        <div class="app-window">
-          <!-- Application Header -->
-
-          <div class="app-header">
-            <div class="app-header-brand">
-              <img
-                src={icon}
-                alt=""
-                aria-hidden="true"
-                class="app-brand-icon"
-              />
-
-              <span>My Workspace</span>
-            </div>
-
-            <div class="app-header-actions">
-              <span class="save-status">Saved</span>
-
-              <div class="app-avatar">A</div>
-            </div>
-          </div>
-
-          <div class="app-body">
-            <!-- Sidebar -->
-
-            <aside class="app-sidebar">
-              <div class="sidebar-label">WORKSPACE</div>
-
-              <div class="sidebar-item">
-                <img src={icon} alt="" aria-hidden="true" />
-                <span>Home</span>
-              </div>
-
-              <div class="sidebar-item active">
-                <img src={icon} alt="" aria-hidden="true" />
-                <span>Documents</span>
-              </div>
-
-              <div class="sidebar-item">
-                <img src={icon} alt="" aria-hidden="true" />
-                <span>Collections</span>
-              </div>
-
-              <div class="sidebar-item">
-                <img src={icon} alt="" aria-hidden="true" />
-                <span>Templates</span>
-              </div>
-
-              <div class="sidebar-divider"></div>
-
-              <div class="sidebar-label">MY DOCUMENTS</div>
-
-              {
-                documents.map((document) => (
-                  <div class="sidebar-document">
-                    <img src={icon} alt="" aria-hidden="true" />
-                    <span>{document.title}</span>
-                  </div>
-                ))
-              }
-            </aside>
-
-            <!-- Document Editor -->
-
-            <div class="editor">
-              <div class="editor-header">
-                <div class="editor-breadcrumb">
-                  Documents
-                  <span>/</span>
-                  My Creative Space
-                </div>
-
-                <div class="editor-actions">
-                  <img src={icon} alt="" aria-hidden="true" />
-                  <img src={icon} alt="" aria-hidden="true" />
-                </div>
-              </div>
-
-              <div class="editor-canvas">
-                <article class="document-page">
-                  <div class="document-cover">
-                    <div class="document-cover-shape"></div>
-
-                    <img
-                      src={icon}
-                      alt=""
-                      aria-hidden="true"
-                      class="document-cover-icon"
-                    />
-                  </div>
-
-                  <div class="document-content">
-                    <div class="document-icon">
-                      <img src={icon} alt="" aria-hidden="true" />
-                    </div>
-
-                    <span class="document-date"> THURSDAY, OCTOBER 15 </span>
-
-                    <h2>My Creative Space</h2>
-
-                    <p class="document-intro">
-                      A place for the little things, the big ideas, and
-                      everything beautiful in between.
-                    </p>
-
-                    <div class="document-divider"></div>
-
-                    <h3>Where ideas begin</h3>
-
-                    <p>
-                      Every wonderful creation starts somewhere. Sometimes with
-                      a plan, sometimes with a question, and sometimes with
-                      nothing more than a little curiosity.
-                    </p>
-
-                    <div class="document-callout">
-                      <img src={icon} alt="" aria-hidden="true" />
-
-                      <p>
-                        Give yourself permission to create something
-                        extraordinary.
-                      </p>
-                    </div>
-
-                    <h3>Things I'm dreaming up</h3>
-
-                    <div class="document-tasks">
-                      <div class="document-task">
-                        <span class="task-checkbox checked"></span>
-                        <span>Create something meaningful</span>
-                      </div>
-
-                      <div class="document-task">
-                        <span class="task-checkbox checked"></span>
-                        <span>Explore a new idea</span>
-                      </div>
-
-                      <div class="document-task">
-                        <span class="task-checkbox"></span>
-                        <span>Keep imagining</span>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              </div>
-
-              <div class="editor-toolbar">
-                <span class="toolbar-text active">B</span>
-                <span class="toolbar-text italic">I</span>
-                <span class="toolbar-text underline">U</span>
-
-                <span class="toolbar-separator"></span>
-
-                <img src={icon} alt="" aria-hidden="true" />
-                <img src={icon} alt="" aria-hidden="true" />
-                <img src={icon} alt="" aria-hidden="true" />
-              </div>
-            </div>
-          </div>
-        </div>
+        <PennedWorkspace sidebar><PennedDocument {...creativeSpace}/></PennedWorkspace>
 
         <div class="showcase-caption">
           <img src={icon} alt="" aria-hidden="true" />
@@ -436,44 +283,7 @@ const templates = [
       </div>
 
       <div class="writing-visual" data-reveal="up">
-        <article class="writing-document">
-          <div class="writing-document-label">
-            <img src={icon} alt="" aria-hidden="true" />
-            PERSONAL JOURNAL
-          </div>
-
-          <h3>The beauty of beginning again.</h3>
-
-          <p>
-            There is something wonderful about a blank page. Not because it asks
-            us to be perfect, but because it gives us somewhere to begin.
-          </p>
-
-          <div class="writing-highlight">
-            Every thought deserves a place to grow.
-          </div>
-
-          <p>
-            A sentence becomes a paragraph. A paragraph becomes a story. And
-            somewhere along the way, an idea becomes something real.
-          </p>
-
-          <div class="writing-document-footer">
-            <img src={icon} alt="" aria-hidden="true" />
-            Penned
-          </div>
-        </article>
-
-        <div class="floating-toolbar">
-          <span class="selected">B</span>
-          <span class="italic">I</span>
-          <span class="underline">U</span>
-
-          <div class="floating-toolbar-divider"></div>
-
-          <img src={icon} alt="" aria-hidden="true" />
-          <img src={icon} alt="" aria-hidden="true" />
-        </div>
+        <PennedWorkspace><PennedDocument {...journal} appearance={{scheme:"light",font:"serif"}}/></PennedWorkspace>
       </div>
     </div>
   </section>
@@ -502,59 +312,7 @@ const templates = [
       </div>
 
       <div class="organization-window" data-reveal="up">
-        <div class="organization-header">
-          <div class="organization-header-title">
-            <img src={icon} alt="" aria-hidden="true" />
-            My Workspace
-          </div>
-
-          <div class="organization-header-actions">
-            <img src={icon} alt="" aria-hidden="true" />
-            <img src={icon} alt="" aria-hidden="true" />
-          </div>
-        </div>
-
-        <div class="organization-content">
-          <div class="organization-grid">
-            {
-              collections.map((collection) => (
-                <div class={`collection-card ${collection.className}`}>
-                  <div class="collection-icon">
-                    <img src={icon} alt="" aria-hidden="true" />
-                  </div>
-
-                  <h3>{collection.title}</h3>
-
-                  <p>{collection.count}</p>
-                </div>
-              ))
-            }
-          </div>
-
-          <div class="recent-documents">
-            <div class="recent-heading">
-              <h3>Recently Opened</h3>
-              <span>YOUR DOCUMENTS</span>
-            </div>
-
-            {
-              documents.map((document) => (
-                <div class="recent-document">
-                  <div class="recent-document-icon">
-                    <img src={icon} alt="" aria-hidden="true" />
-                  </div>
-
-                  <div class="recent-document-information">
-                    <h4>{document.title}</h4>
-                    <p>{document.category}</p>
-                  </div>
-
-                  <span class="recent-date">{document.date}</span>
-                </div>
-              ))
-            }
-          </div>
-        </div>
+        <PennedGallery/>
       </div>
     </div>
   </section>
@@ -589,44 +347,8 @@ const templates = [
       </div>
 
       <div class="customization-visual" data-reveal="up">
-        <div class="style-document style-document-back">
-          <div class="style-document-content">
-            <img src={icon} alt="" aria-hidden="true" />
-
-            <span>THE LITTLE THINGS</span>
-
-            <h3>Finding beauty in everyday moments.</h3>
-
-            <div class="style-placeholder-lines">
-              <i></i>
-              <i></i>
-              <i></i>
-            </div>
-          </div>
-        </div>
-
-        <div class="style-document style-document-front">
-          <div class="style-document-content">
-            <img src={icon} alt="" aria-hidden="true" />
-
-            <span>MY PERSONAL SPACE</span>
-
-            <h3>Made for the way I think.</h3>
-
-            <p>
-              A beautiful collection of thoughts, ideas, and everything in
-              between.
-            </p>
-
-            <div class="style-color-options">
-              <i></i>
-              <i></i>
-              <i></i>
-              <i></i>
-            </div>
-          </div>
-        </div>
-
+        <div class="authentic-style-back"><PennedDocumentPreview {...littleThings} appearance={{scheme:"light",font:"serif"}}/></div>
+        <div class="authentic-style-front"><PennedDocumentPreview {...personalSpace} appearance={{theme:"lunarClouds"}} cover/></div>
         <div class="customization-badge">
           <img src={icon} alt="" aria-hidden="true" />
           Beautifully yours
@@ -673,27 +395,7 @@ const templates = [
               data-reveal="up"
             >
               <div class="template-preview">
-                <div class="template-paper">
-                  <img
-                    src={icon}
-                    alt=""
-                    aria-hidden="true"
-                    class="template-paper-icon"
-                  />
-
-                  <span>{template.category}</span>
-
-                  <h3>{template.title}</h3>
-
-                  <div class="template-paper-lines">
-                    {template.lines.map((line) => (
-                      <div class="template-paper-line">
-                        <span>{line}</span>
-                        <i />
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                <PennedDocumentPreview title={template.title} content={template.lines.map(text=>({type:"paragraph",content:[{type:"text",text}]}))} appearance={{scheme:"light"}}/>
               </div>
 
               <div class="template-details">
@@ -2772,4 +2474,9 @@ const templates = [
       transition: none;
     }
   }
+  .authentic-style-back,.authentic-style-front{position:absolute;width:65%;max-width:280px;filter:drop-shadow(0 16px 24px #0008)}
+  .authentic-style-back{top:12px;left:3%;transform:rotate(-8deg)}
+  .authentic-style-front{top:42px;right:3%;transform:rotate(6deg)}
+  .template-preview :global(.showcase-preview){width:min(100%,190px);margin:auto}
+  @media(max-width:600px){.authentic-style-back,.authentic-style-front{max-width:210px}.customization-visual{min-height:350px}}
 </style>

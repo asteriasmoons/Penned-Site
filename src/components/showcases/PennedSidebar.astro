@@ -1,0 +1,23 @@
+---
+import PennedIcon from "./PennedIcon.astro";
+interface Props { space?:string; selected?:string }
+const {space="Personal",selected="All Docs"}=Astro.props;
+const rows=[["New Document","writepen"],["All Docs","linedpages"],["Connect","cloudie"],["Recents","clockwavy"],["Tasks","checklist"],["Calendar","mooncal"],["Collections","gridboard"],["Templates","copy"]];
+---
+<aside class="showcase-sidebar" aria-label="Workspace demonstration">
+  <div class="space"><span>{space}</span><PennedIcon name="chevdown" size={17}/></div>
+  {rows.map(([label,icon],i)=><div class:list={["row",{selected:label===selected,first:i===0}]}><PennedIcon name={icon} size={16}/><span>{label}</span></div>)}
+  <div class="section">Starred</div>
+  <div class="section">Folders</div>
+  <div class="row"><PennedIcon name="openedfolder" size={16}/>Unsorted</div>
+  <div class="row"><PennedIcon name="openedfolder" size={16}/>Creative Projects</div>
+  <div class="section">Tags</div>
+  <div class="row"><PennedIcon name="trash" size={16}/>Trash</div>
+</aside>
+<style>
+.showcase-sidebar{width:190px;flex:none;background:#0e0f0f;color:#fff;padding:12px;font:600 12px/1.4 ui-rounded,"Nunito Variable",system-ui,sans-serif}
+.space{display:flex;align-items:center;justify-content:space-between;font-weight:800;padding:14px 2px}
+.row{display:flex;align-items:center;gap:9px;min-height:36px;padding:0 8px;border-radius:6px}
+.row.selected{background:#ffffff14}.first{margin-bottom:12px;border-bottom:1px solid #ffffff16}
+.section{padding:16px 8px 4px;color:#a7a7a7;font-weight:700}
+</style>

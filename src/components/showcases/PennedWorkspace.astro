@@ -1,0 +1,15 @@
+---
+import "../../styles/showcases/tokens.css";
+import PennedSidebar from "./PennedSidebar.astro";
+const {sidebar=false}=Astro.props;
+import PennedToolbar from "./PennedToolbar.astro";
+---
+<div class="penned-showcase showcase-workspace">
+  <div class="showcase-workspace-body">{sidebar && <PennedSidebar/>}<div class="showcase-workspace-document"><slot /></div></div>
+  <div class="showcase-workspace-toolbar"><PennedToolbar /></div>
+</div>
+<style>
+.showcase-workspace{position:relative;background:var(--showcase-workspace);border:1px solid #ffffff16;border-radius:var(--showcase-radius);overflow:hidden;min-width:0}
+.showcase-workspace-body{min-width:0;display:flex}.showcase-workspace-document{min-width:0;flex:1}@media(max-width:600px){.showcase-workspace-body :global(.showcase-sidebar){display:none}}
+.showcase-workspace-toolbar{padding:10px;display:flex;justify-content:center;background:var(--showcase-workspace)}
+</style>

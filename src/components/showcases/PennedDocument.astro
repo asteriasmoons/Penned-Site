@@ -1,0 +1,18 @@
+---
+import PennedCover from "./PennedCover.astro";
+import { renderShowcase } from "../../lib/showcases/renderer";
+import { showcaseAppearance, type ShowcaseAppearance } from "../../lib/showcases/appearance";
+import "../../styles/showcases/document.css";
+interface Props { title:string; content:Record<string,unknown>[]; appearance?:ShowcaseAppearance; cover?:boolean; coverImage?:string }
+const {title,content,appearance,cover=false,coverImage}=Astro.props;
+const presentation=showcaseAppearance(appearance);
+const rendered=renderShowcase(content);
+---
+<link rel="stylesheet" href="/viewer-assets/showcase-editor.css" />
+<div class="showcase-document-frame" style={presentation.styles}>
+  {rendered.segments.map((html,index)=><article class="penned-document showcase-paper" data-document-font={presentation.font} data-document-scheme={presentation.scheme} style={presentation.styles}>
+    {index===0 && cover && <PennedCover theme={appearance?.theme} image={coverImage}/>}
+    {index===0 && <header class="showcase-document-heading"><h2>{title}</h2></header>}
+    <div class="tiptap-editor reader-content" set:html={html}></div>
+  </article>)}
+</div>

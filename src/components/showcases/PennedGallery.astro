@@ -1,0 +1,16 @@
+---
+import PennedDocumentPreview from "./PennedDocumentPreview.astro";
+import PennedSidebar from "./PennedSidebar.astro";
+import {creativeSpace} from "../../content/showcases/creative-space";
+import {journal,planner,personalSpace} from "../../content/showcases/demonstrations";
+const docs=[creativeSpace,journal,planner,personalSpace];
+---
+<div class="gallery-window">
+<PennedSidebar/>
+<div class="gallery-main"><h2>All Docs</h2><div class="gallery-grid">{docs.map((doc,i)=><div><PennedDocumentPreview {...doc} appearance={i===1?{scheme:"light",font:"serif"}:i===3?{theme:"lunarClouds"}:{}} cover={i===3}/><div class="gallery-title">{doc.title}</div></div>)}</div></div>
+</div>
+<style>
+.gallery-window{display:flex;background:#000;color:white;border:1px solid #ffffff20;border-radius:16px;overflow:hidden;text-align:left;font:600 12px/1.4 ui-rounded,"Nunito Variable",system-ui,sans-serif}
+.gallery-main{flex:1;min-width:0;padding:16px}.gallery-main h2{font:900 24px/1.3 ui-rounded,"Nunito Variable",system-ui,sans-serif;margin:0 0 16px;color:white}.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.gallery-title{padding:6px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:850px){.gallery-window :global(.showcase-sidebar){display:none}}
+</style>

@@ -1,0 +1,13 @@
+@import "@fontsource-variable/nunito";
+@font-face{font-family:HachiMaruPop;src:url("/fonts/HachiMaruPop-Regular.ttf");font-weight:400;font-display:swap}
+@font-face{font-family:HachiMaruPop;src:url("/fonts/HachiMaruPop-SyntheticBold.ttf");font-weight:600 900;font-display:swap}
+.showcase-document-frame{background:var(--showcase-backdrop);padding:clamp(8px,3vw,30px);min-width:0;color:var(--vellix-primary-text);font-family:var(--vellix-font-family);font-weight:400}
+.showcase-document-frame .showcase-paper{background:var(--showcase-paper);color:var(--vellix-primary-text);max-width:720px;margin:0 auto 14px;padding:clamp(16px,3vw,28px);border-radius:8px;min-width:0;overflow:hidden}
+.showcase-document-frame .showcase-paper:last-child{margin-bottom:0}
+.showcase-document-frame .showcase-document-heading{padding-bottom:4px;margin-bottom:4px;border-bottom:1px solid color-mix(in srgb,var(--vellix-primary-text) 8%,transparent)}
+.showcase-document-frame .showcase-document-heading h2{font-family:var(--vellix-font-family);font-size:24px;font-weight:900;line-height:1.24;letter-spacing:0;margin:0;color:inherit}
+.showcase-document-frame .tiptap-editor{font-family:var(--vellix-font-family);font-size:14px;font-weight:400;line-height:1.52;min-width:0;overflow-wrap:anywhere}
+.showcase-document-frame .reader-icon{display:inline-block;width:21px;height:21px;background:currentColor;mask:var(--reader-icon) center/contain no-repeat;-webkit-mask:var(--reader-icon) center/contain no-repeat}
+/* A gallery preview represents a full page, not a short content card. */
+.showcase-preview-page .showcase-document-frame{min-height:500px;padding:8px;display:flex;flex-direction:column}
+.showcase-preview-page .showcase-paper{width:100%;flex:1;min-height:484px;border-radius:15px;padding:20px}

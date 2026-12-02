@@ -1,0 +1,24 @@
+---
+import PennedIcon from "./PennedIcon.astro";
+import PennedCover from "./PennedCover.astro";
+import PennedDocumentPreview from "./PennedDocumentPreview.astro";
+import { creativeSpace } from "../../content/showcases/creative-space";
+---
+<div class="showcase-appearance" aria-label="Page style demonstration">
+  <div class="tile color"><strong>Text Color</strong><PennedIcon name="paintdrop" size={46}/></div>
+  <div class="tile font"><strong>Rounded</strong><span>Font</span></div>
+  <div class="tile cover"><PennedCover theme="lunarClouds"/><span>Cover</span></div>
+  <div class="tile backdrop"><span>Backdrop</span></div>
+  <div class="tile paper"><span>Paper</span></div>
+  <div class="tile styles"><strong>Styles</strong><div class="samples">
+    {["custom","lunarClouds","neonCode"].map((theme,i)=><div style={`transform:rotate(${(i-1)*9}deg);margin-left:${i===0?0:-32}px`}><PennedDocumentPreview {...creativeSpace} appearance={{theme:theme as "custom"|"lunarClouds"|"neonCode"}} cover/></div>)}
+  </div></div>
+</div>
+<style>
+.showcase-appearance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px;background:#1e1e1e;color:#fff;border-radius:20px;font:600 14px/1.4 ui-rounded,"Nunito Variable",system-ui,sans-serif}
+.tile{min-width:0;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#ffffff0d;border:1px solid #ffffff12;border-radius:12px;overflow:hidden;padding:8px}
+.color strong{font-size:19px}.font{grid-column:span 2}.font strong{font-size:32px;font-weight:900}.font span{color:#aaa}
+.cover :global(.showcase-cover){margin:0;max-height:70px;border-radius:6px}
+.backdrop{background:linear-gradient(135deg,#07080a,#2a1d44)}.paper{background:#242424;align-items:flex-start;justify-content:flex-start}
+.styles{grid-column:1/-1;flex-direction:row;justify-content:space-between;padding:12px;min-height:110px}.samples{display:flex;align-items:center;padding:0 10px}.samples>div{width:74px}
+</style>
