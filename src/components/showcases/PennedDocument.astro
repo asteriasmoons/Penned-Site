@@ -11,7 +11,7 @@ const rendered=renderShowcase(content);
 <link rel="stylesheet" href="/viewer-assets/showcase-editor.css" />
 <div class="showcase-document-frame" style={presentation.styles}>
   {rendered.segments.map((html,index)=><article class="penned-document showcase-paper" data-document-font={presentation.font} data-document-scheme={presentation.scheme} style={presentation.styles}>
-    {index===0 && cover && <PennedCover theme={appearance?.theme} image={coverImage}/>}
+    {index===0 && (cover || presentation.coverImage) && <PennedCover theme={appearance?.theme} image={coverImage ?? presentation.coverImage}/>}
     {index===0 && <header class="showcase-document-heading"><h2>{title}</h2></header>}
     <div class="tiptap-editor reader-content" set:html={html}></div>
   </article>)}

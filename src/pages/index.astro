@@ -5,7 +5,7 @@ import PennedWorkspace from "../components/showcases/PennedWorkspace.astro";
 import PennedDocumentPreview from "../components/showcases/PennedDocumentPreview.astro";
 import PennedGallery from "../components/showcases/PennedGallery.astro";
 import {creativeSpace} from "../content/showcases/creative-space";
-import {journal,littleThings,personalSpace,lavender,rose,ocean,planner} from "../content/showcases/demonstrations";
+import {journal,littleThings,personalSpace,lavender,rose,ocean,planner,codeDen} from "../content/showcases/demonstrations";
 
 const icon = "/icons/sparkle.svg";
 
@@ -348,7 +348,7 @@ const templates = [
 
       <div class="customization-visual" data-reveal="up">
         <div class="authentic-style-back"><PennedDocumentPreview {...littleThings} appearance={rose}/></div>
-        <div class="authentic-style-front"><PennedDocumentPreview {...personalSpace} appearance={lavender}/></div>
+        <div class="authentic-style-front"><PennedDocumentPreview {...codeDen} appearance={ocean}/></div>
         <div class="customization-badge">
           <img src={icon} alt="" aria-hidden="true" />
           Beautifully yours

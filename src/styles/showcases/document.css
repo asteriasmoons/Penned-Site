@@ -20,3 +20,7 @@
 .showcase-document-frame .tiptap-editor [data-type="taskItem"]>label>span::after{display:none!important}
 .showcase-document-frame .tiptap-editor .penned-grid-card{margin-block:5px}
 .showcase-preview-page .showcase-paper{padding:20px}
+.showcase-document-frame .showcase-paper{border:1px solid #ffffff16;border-radius:20px;padding:14px}
+.showcase-document-frame .showcase-cover{margin-bottom:28px;border:1px solid #ffffff18}
+.showcase-document-frame .showcase-document-heading{border-bottom:1px solid #ffffff18;padding-bottom:6px;margin-bottom:10px}
+.showcase-document-frame .tiptap-editor .penned-grid-card{border-radius:12px}
