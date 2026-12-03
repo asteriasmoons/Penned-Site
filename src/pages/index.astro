@@ -74,40 +74,11 @@ const collections = [
   },
 ];
 
+const screenshotBase = "/images/showcases/screenshots/";
 const templates = [
-  {
-    category: "JOURNALING",
-    title: "Daily Reflections",
-    description: "A little space to gather your thoughts.",
-    className: "template-lavender",
-    lines: [
-      "Today I'm grateful for...",
-      "Something I learned...",
-      "Tomorrow I want to...",
-    ],
-  },
-  {
-    category: "PLANNING",
-    title: "Weekly Planner",
-    description: "Give your week a beautiful beginning.",
-    className: "template-pink",
-    lines: [
-      "Monday — Priorities",
-      "Tuesday — In Progress",
-      "Wednesday — Looking Ahead",
-    ],
-  },
-  {
-    category: "WRITING",
-    title: "Creative Notes",
-    description: "For ideas that deserve to become something.",
-    className: "template-violet",
-    lines: [
-      "The beginning of an idea",
-      "A thought worth exploring",
-      "Where this could lead...",
-    ],
-  },
+  { category: "PLACEHOLDERS", title: "Make every template yours.", description: "Personalize reusable templates with placeholders for your own content.", className: "template-lavender", image: "placeholder.PNG" },
+  { category: "SLIDERS", title: "More than static content.", description: "Bring interactive sliders into your templates.", className: "template-pink", image: "slider.PNG" },
+  { category: "CUSTOM COMPONENTS", title: "Build beyond the ordinary.", description: "Create expressive templates with Penned’s custom components.", className: "template-violet", image: "custom-components.PNG" },
 ];
 ---
 
@@ -156,7 +127,7 @@ const templates = [
       <div class="hero-showcase" data-reveal="up">
         <div class="showcase-glow" aria-hidden="true"></div>
 
-        <PennedWorkspace sidebar><PennedDocument {...creativeSpace} appearance={lavender}/></PennedWorkspace>
+        <div class="screenshot-frame hero-screenshot"><img src={screenshotBase + "dashboard.PNG"} alt="Penned dashboard" fetchpriority="high" /></div>
 
         <div class="showcase-caption">
           <img src={icon} alt="" aria-hidden="true" />
@@ -283,7 +254,7 @@ const templates = [
       </div>
 
       <div class="writing-visual" data-reveal="up">
-        <PennedWorkspace><PennedDocument {...journal} appearance={rose}/></PennedWorkspace>
+        <div class="screenshot-frame writing-screenshot"><img src={screenshotBase + "document-regular.PNG"} alt="Penned document" loading="lazy" /></div>
       </div>
     </div>
   </section>
@@ -312,7 +283,7 @@ const templates = [
       </div>
 
       <div class="organization-window" data-reveal="up">
-        <PennedGallery/>
+        <div class="organization-screenshots"><div class="screenshot-frame"><img src={screenshotBase + "calendar-and-callout.PNG"} alt="Calendar and callout blocks" loading="lazy" /></div><div class="screenshot-frame"><img src={screenshotBase + "widgets-and-callouts.PNG"} alt="Widgets and callouts" loading="lazy" /></div></div>
       </div>
     </div>
   </section>
@@ -347,8 +318,8 @@ const templates = [
       </div>
 
       <div class="customization-visual" data-reveal="up">
-        <div class="authentic-style-back"><PennedDocumentPreview {...littleThings} appearance={rose}/></div>
-        <div class="authentic-style-front"><PennedDocumentPreview {...codeDen} appearance={ocean}/></div>
+        <div class="authentic-style-back"><img class="overlap-screenshot" src={screenshotBase + "lightmode-and-books.PNG"} alt="Light mode and books" loading="lazy" /></div>
+        <div class="authentic-style-front"><img class="overlap-screenshot" src={screenshotBase + "document-regular.PNG"} alt="Penned document appearance" loading="lazy" /></div>
         <div class="customization-badge">
           <img src={icon} alt="" aria-hidden="true" />
           Beautifully yours
@@ -371,13 +342,12 @@ const templates = [
           </div>
 
           <h2>
-            A beautiful beginning
-            <span>for every idea.</span>
+            More than a starting point.
+            <span>Templates that do more.</span>
           </h2>
 
           <p>
-            Find a starting point for your next great idea with thoughtfully
-            designed document templates.
+            Build reusable documents with customizable placeholders, interactive sliders, and expressive custom components.
           </p>
         </div>
 
@@ -395,7 +365,7 @@ const templates = [
               data-reveal="up"
             >
               <div class="template-preview">
-                <PennedDocumentPreview {...(template.category==="JOURNALING"?journal:template.category==="PLANNING"?planner:personalSpace)} appearance={template.category==="JOURNALING"?rose:template.category==="PLANNING"?ocean:lavender}/>
+                <img class="template-screenshot" src={screenshotBase + template.image} alt={template.title} loading="lazy" />
               </div>
 
               <div class="template-details">
@@ -2479,4 +2449,14 @@ const templates = [
   .authentic-style-front{top:42px;right:3%;transform:rotate(6deg)}
   .template-preview :global(.showcase-preview){width:min(100%,190px);margin:auto}
   @media(max-width:600px){.authentic-style-back,.authentic-style-front{max-width:210px}.customization-visual{min-height:350px}}
+  .screenshot-frame { overflow:hidden; border:1px solid #ffffff24; border-radius:18px; background:#000; box-shadow:0 20px 60px #0008; }
+  .screenshot-frame img, .overlap-screenshot { display:block; width:100%; height:auto; }
+  .hero-screenshot { width:min(100%, 430px); margin-inline:auto; }
+  .writing-screenshot { width:min(100%, 360px); margin-inline:auto; }
+  .organization-screenshots { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(12px,3vw,32px); max-width:760px; margin-inline:auto; }
+  .overlap-screenshot { border-radius:14px; border:1px solid #ffffff24; }
+  .template-preview { align-items:center; padding:16px; height:auto; aspect-ratio: 4 / 5; }
+  .template-screenshot { display:block; width:100%; height:100%; object-fit:contain; }
+  .customization-visual { min-height:650px; }
+  @media(max-width:600px){ .customization-visual { min-height:500px; } }
 </style>
